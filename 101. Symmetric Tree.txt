@@ -1,0 +1,64 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isSymmetric(TreeNode root) {
+        Stack<TreeNode> st1=new Stack<>();
+        Stack<TreeNode> st2=new Stack<>();
+        if(root.left==null && root.right==null){
+            return true;
+        }
+        if(root.left==null || root.right==null){
+            return false;
+        }
+        
+         TreeNode trav1=root.left;
+        TreeNode trav2=root.right;
+        st1.push(trav1);
+        st2.push(trav2);
+
+        while(!st1.isEmpty() && !st2.isEmpty()){
+            if(st1.size()!=st2.size()){
+                return false;
+            }
+            TreeNode temp1=st1.pop();
+            TreeNode temp2=st2.pop();
+            if(temp1!=null && temp2!=null){
+                if(temp1.val!=temp2.val){
+                    return false;
+                }
+                if(temp1.left==null && temp2.right!=null)
+                    return false;
+                if(temp1.right==null && temp2.left!=null)
+                    return false;
+                if(temp1.left!=null && temp2.right==null)
+                    return false;
+                if(temp1.right!=null && temp2.left==null)
+                    return false;
+            }
+            
+            // if(temp1==null )
+            if(temp1.left!=null && temp2.right!=null){
+                st1.push(temp1.left);
+                st2.push(temp2.right);
+            }
+            if(temp1.right!=null && temp2.left!=null){
+                st1.push(temp1.right);
+                st2.push(temp2.left);
+            }
+        }
+        return true;
+    }
+}
