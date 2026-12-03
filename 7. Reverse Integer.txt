@@ -1,0 +1,29 @@
+class Solution {
+    public int reverse(int x) {
+        StringBuilder str=new StringBuilder();
+        str.append(x);
+        str.reverse();
+        int len=str.length();
+        if(str.charAt(len-1)=='-'){
+            str.deleteCharAt(len-1);
+            int num=0;
+            try{
+                num=Integer.parseInt(str.toString());
+            }
+            catch(Exception e){
+                return 0;
+            }
+            num=num*-1;
+            return num;
+        }
+        int val=0;
+        try{
+            val=Integer.parseInt(str.toString());
+        }
+        catch(Exception e){
+            return 0;
+        }
+       
+        return val;
+    }
+}
