@@ -1,0 +1,14 @@
+class Solution {
+public:
+    string convertToTitle(int Num) {
+       string s="";
+       while(Num>0){
+        Num--;
+        int div=Num%26;
+        s+='A'+div;
+        Num/=26;
+       }
+       reverse(s.begin(), s.end());
+       return s;
+    }
+};

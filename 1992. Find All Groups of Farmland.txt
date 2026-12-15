@@ -1,0 +1,29 @@
+class Solution {
+public:
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+      vector<vector<int>> ans;
+      int m=land.size();
+      int n=land[0].size();
+      for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            if(land[i][j]==1 && (i==0 ||land[i-1][j]!=1) && (j==0 || land[i][j-1]!=1)){
+                    int p=j;
+                    while(p<n && land[i][p]==1){
+                        p++;
+                   
+                    }    
+                    int q=i;
+                    while(q<m && land[q][j]==1){
+                        q++;
+                    }
+                    ans.push_back({i,j,q-1,p-1});
+            }
+            
+        }
+      }
+        
+    
+        return ans;
+    }
+    
+};

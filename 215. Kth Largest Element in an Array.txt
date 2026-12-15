@@ -1,0 +1,61 @@
+class Solution {
+public:
+    // void heapInsert(vector<int>& ans,int& size,int num){
+    //     size++;
+    //     ans[size]=num;
+    //     int ci=size;
+    //     int pi=ci/2;
+    //     while(pi>0){
+    //         if(ans[pi]>ans[ci]){
+    //             break;
+    //         }
+    //         swap(ans[pi],ans[ci]);
+    //         ci=pi;
+    //         pi=pi/2;
+    //     }
+    // }
+    // int heapDelete(vector<int>& ans,int& size){
+    //     int max=ans[1];
+    //     ans[1]=ans[size];
+    //     ans.pop_back();
+    //     size--;
+    //     int pi=1;
+    //     int ci=pi*2;
+    //     while(ci<=size){
+    //         if(ci+1<=size && ans[ci+1]>ans[ci]){
+    //             ci=ci+1;
+    //         }
+    //         if(ans[pi]>ans[ci]){
+    //            break;
+    //         }
+    //         swap(ans[pi],ans[ci]);
+    //         pi=ci;
+    //         ci=ci*2;
+    //     }
+    //     return max;
+    // }
+    int findKthLargest(vector<int>& nums, int k) {
+        // int size=0;
+        // int res=0;
+        // vector<int> ans(nums.size()+1);
+        
+        // for(int i=0;i<nums.size();i++){
+        //     heapInsert(ans,size,nums[i]);
+        // }
+        // for(int i=0;i<k;i++){
+        //     res=heapDelete(ans,size);
+        // }
+        // return res;
+
+        priority_queue<int> q;
+        for(int i=0;i<nums.size();i++){
+            q.push(nums[i]);
+        }
+        int ans=0;
+        for(int i=0;i<k;i++){
+            ans=q.top();
+            q.pop();
+        }
+        return ans;
+    }
+};
