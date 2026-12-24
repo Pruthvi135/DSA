@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int climbStairs(int n) {
+        vector<int> records(n+1);
+        if(n==1){
+            return 1;
+        }
+        if(n==2){
+            return 2;
+        }
+        if(n==3){
+            return 3;
+        }records[0]=0;
+        records[1]=1;
+        records[2]=2;
+        records[3]=3;
+        // records[4]=5;
+        for(int i=4;i<=n;i++){
+            records[i]=records[i-1]+records[i-2];
+        }
+        return records[n];
+    }
+};

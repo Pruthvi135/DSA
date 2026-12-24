@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int NiceSubArray(vector<int>& nums, int k){
+        int left=0;
+        int right=0;
+        int cnt=0;
+        int ocnt=0;
+        while(right<nums.size()){
+            if(nums[right]%2==1){
+                ocnt++;
+            }
+            while(ocnt>k){
+                if(nums[left]%2==1){
+                    ocnt--;
+                }
+                left++;
+            }
+            cnt+=(right-left+1);
+            right++;
+        }
+        return cnt;
+    }
+    int numberOfSubarrays(vector<int>& nums, int k) {       
+        return NiceSubArray(nums,k)-NiceSubArray(nums,k-1);
+    }
+};

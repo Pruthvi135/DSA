@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int calculateScore(string word, string chars, vector<int>& limits) {
+        unordered_map<char,int> mpp;
+        for(int i=0;i<word.length();i++){
+            mpp[word[i]]++;
+        }
+        int cnt=0;
+        for(int j=0;j<limits.size();j++){
+            if(limits[j]<=mpp[chars[j]]){
+                cnt+=limits[j];
+                // cnt+=mpp[chars[j]];
+            }
+            else{
+                cnt+=mpp[chars[j]];
+            }
+            // 
+        }
+        return cnt;
+    }
+};
